@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}My Plans{% endblock %}
+
+{% block content %}
+<h1>My Saved Itineraries</h1>
+
+{% if plans %}
+<div class="card">
+  <table class="budget-table">
+    <thead>
+      <tr><th>Destination</th><th>Days</th><th>Budget</th><th>Created</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for plan in plans %}
+      <tr>
+        <td>{{ plan.destination }}</td>
+        <td>{{ plan.days }}</td>
+        <td>₹{{ "{:,.0f}".format(plan.budget) }}</td>
+        <td>{{ plan.created_at[:10] }}</td>
+        <td><a href="{{ url_for('view_plan', plan_id=plan.id) }}">View →</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="muted">You haven't generated any itineraries yet. <a href="{{ url_for('index') }}">Create one now →</a></p>
+{% endif %}
+{% endblock %}

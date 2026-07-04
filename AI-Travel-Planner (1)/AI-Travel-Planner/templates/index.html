@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Plan Your Trip{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Plan your perfect trip in seconds</h1>
+  <p>Tell us your destination, budget and interests — our AI agent builds a
+     complete day-by-day itinerary, hotel &amp; restaurant picks, a budget
+     breakdown and a packing checklist.</p>
+</section>
+
+<form class="card form-card" action="{{ url_for('generate') }}" method="POST">
+  <div class="form-row">
+    <label for="destination">Destination</label>
+    <input type="text" id="destination" name="destination" placeholder="e.g. Goa" required>
+  </div>
+
+  <div class="form-row form-row-split">
+    <div>
+      <label for="days">Trip duration (days)</label>
+      <input type="number" id="days" name="days" min="1" max="30" value="3" required>
+    </div>
+    <div>
+      <label for="budget">Budget (₹)</label>
+      <input type="number" id="budget" name="budget" min="1" step="500" placeholder="e.g. 30000" required>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <label>Interests</label>
+    <div class="interest-grid">
+      {% for interest in interest_options %}
+        <label class="interest-chip">
+          <input type="checkbox" name="interests" value="{{ interest }}">
+          <span>{{ interest }}</span>
+        </label>
+      {% endfor %}
+    </div>
+  </div>
+
+  <button type="submit" class="btn-primary">Generate Itinerary ✨</button>
+</form>
+{% endblock %}
